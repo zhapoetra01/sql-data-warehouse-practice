@@ -1,13 +1,13 @@
 # Practice Modern Data Warehouse with SQL Server
 
-A hands-on practice project for building a modern
-data warehouse with SQL Server, covering ETL
-processes, data modeling, and analytics.
+Welcome to the data **Practice Modern Data Warehouse with SQL Server** repository!
+This practice demonstrates a comprehensive data warehousing and analytics solution, from building a data warehouse to generating actioneble insights. Design as a practice project highlights industry best practice in data engineering and analytics.
 
 ---
 
 ## Table of Contents
 
+- [Project Requirements](#project-requirements)
 - [Project Overview](#project-overview)
 - [Project Objectives](#project-objectives)
 - [Tools & Technologies](#tools--technologies)
@@ -15,6 +15,22 @@ processes, data modeling, and analytics.
 - [ETL Process](#etl-process)
 - [Repository Structure](#repository-structure)
 - [Project Status](#project-status)
+
+---
+
+## Project Requirements
+
+### Building the Data Warehouse (Data Engineering)
+
+#### Objective
+Develop a modern data warehouse using SQL Server to consolodate sales data, enabling analytical reporting and informed decision-making.
+
+####
+- **Data Source** : Import data from two source systems (ERP and CRM) provide as CSV files.
+- **Data Quality** : Cleanse and resolve data quality issues prior to analysis.
+- **Integration** : Combine both sources into a singler, user-friendly data model designed for analytical queries.
+- **Scope** : Focus on the latest dataset only; historization of data is not required.
+- **Documentation** : Provide clear documentation of the data model to support both business stakeholders and analytics teams.
 
 ---
 
