@@ -34,6 +34,18 @@ Develop a modern data warehouse using SQL Server to consolodate sales data, enab
 
 ---
 
+### BI : Analytics & Reporting (Data Analytics)
+
+#### Objective
+Develop SQL-base analytics to deliver detailed insight into:
+- **Customer Behavior**
+- **Product Performance**
+- **Sales Trends**
+
+These insight empower stakeholders with key business metrics, enabling strategic decision-making.
+
+---
+
 ## Project Overview
 
 Deskripsi singkat mengenai proyek.
