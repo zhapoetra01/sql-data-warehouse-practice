@@ -1,6 +1,4 @@
-# sql-data-warehouse-practice
-
-# Modern Data Warehouse with SQL Server
+# Practice Modern Data Warehouse with SQL Server
 
 A hands-on practice project for building a modern
 data warehouse with SQL Server, covering ETL
