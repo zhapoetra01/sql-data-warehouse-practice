@@ -36,6 +36,12 @@ Important Notes:
 ============================================================
 */
 
+-- Truncate existing records before reloading the table
+PRINT '>> Truncating Table : silver.crm_prd_info';
+TRUNCATE TABLE silver.crm_prd_info
+
+-- Insert transformed data into the Silver layer
+PRINT '>> Inserting Data Into : silver.crm_prd_info';
 INSERT INTO silver.crm_prd_info (
     prd_id,
     cat_id,
