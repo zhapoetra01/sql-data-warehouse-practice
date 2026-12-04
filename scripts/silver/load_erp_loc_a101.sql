@@ -25,6 +25,12 @@ Transformations:
 ============================================================
 */
 
+-- Truncate existing records before reloading the table
+PRINT '>> Truncating Table : silver.erp_loc_a101';
+TRUNCATE TABLE silver.erp_loc_a101
+
+-- Insert transformed data into the Silver layer
+PRINT '>> Inserting Data Into : silver.erp_loc_a101';
 INSERT INTO silver.erp_loc_a101 (
     cid,
     cntry
