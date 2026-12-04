@@ -30,6 +30,12 @@ Transformations:
 ============================================================
 */
 
+-- Truncate existing records before reloading the table
+PRINT '>> Truncating Table : silver.crm_cust_info';
+TRUNCATE TABLE silver.crm_cust_info
+
+-- Insert transformed data into the Silver layer
+PRINT '>> Inserting Data Into : silver.crm_cust_info';
 INSERT INTO silver.crm_cust_info (
     cst_id,
     cst_key,
@@ -80,6 +86,13 @@ FROM
 
         -- Exclude records without a customer ID
         WHERE cst_id IS NOT NULL
+
+    ) t
+
+-- Keep only the latest record for each customer
+WHERE flag_last = 1;
+
+
 
     ) t
 
