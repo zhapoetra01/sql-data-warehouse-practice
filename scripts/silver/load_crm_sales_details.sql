@@ -33,6 +33,12 @@ Business Rules:
 ============================================================
 */
 
+-- Truncate existing records before reloading the table
+PRINT '>> Truncating Table : silver.crm_sales_details';
+TRUNCATE TABLE silver.crm_sales_details
+
+-- Insert transformed data into the Silver layer
+PRINT '>> Inserting Data Into : silver.crm_sales_details';
 INSERT INTO silver.crm_sales_details (
     sls_ord_num,
     sls_prd_key,
