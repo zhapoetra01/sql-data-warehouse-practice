@@ -36,8 +36,7 @@ Important Notes:
 ===============================================================================
 */
 
-IF OBJECT_ID ('gold.dim_customers', 'V') IS NOT NULL
-    DROP VIEW gold.dim_customers;
+CREATE OR ALTER VIEW gold.dim_customers AS
 
 GO
 
