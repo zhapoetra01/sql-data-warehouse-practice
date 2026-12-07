@@ -1,0 +1,75 @@
+# Data Dictionary for Gold Layer
+
+## Overview
+
+The Gold Layer represents business-ready data organized to support analytical and reporting use cases. It consists of dimension tables that describe business entities and a fact table that stores measurable business events.
+
+---
+
+## 1. `gold.dim_customers`
+
+- **Purpose:** Stores customer details enriched with demographic and geographic information from CRM and ERP sources.
+- **Columns:**
+
+| Column Name | Data Type | Description |
+|---|---|---|
+| `customer_key` | BIGINT | Surrogate key generated with `ROW_NUMBER()` to identify each customer record in the dimension view. |
+| `customer_id` | INT | Original customer identifier from the CRM customer information table. |
+| `customer_number` | NVARCHAR(50) | Alphanumeric customer business key used to identify and match the customer across source systems. |
+| `first_name` | NVARCHAR(50) | Customer's first name. |
+| `last_name` | NVARCHAR(50) | Customer's last name or family name. |
+| `country` | NVARCHAR(50) | Customer's country, obtained from the ERP location information table and standardized during Silver-layer loading. |
+| `marital_status` | NVARCHAR(50) | Customer's standardized marital status, such as `Married`, `Single`, or `Unknown`. |
+| `gender` | NVARCHAR(50) | Customer's gender. CRM is treated as the preferred source; ERP gender is used as a fallback when the CRM value is `Unknown`. |
+| `birthdate` | DATE | Customer's date of birth, obtained from the ERP customer information table. Future dates are replaced with NULL in the Silver layer. |
+| `create_date` | DATE | Date when the customer record was created in the CRM source system. |
+
+---
+
+## 2. `gold.dim_products`
+
+- **Purpose:** Stores current product details enriched with product category, subcategory, and maintenance information from CRM and ERP sources.
+- **Columns:**
+
+| Column Name | Data Type | Description |
+|---|---|---|
+| `product_key` | BIGINT | Surrogate key generated with `ROW_NUMBER()` to identify each product record in the dimension view. |
+| `product_id` | INT | Original product identifier from the CRM product information table. |
+| `product_number` | NVARCHAR(50) | Product business key extracted from the original CRM product key after separating the category prefix. |
+| `product_name` | NVARCHAR(50) | Name or description of the product. |
+| `category_id` | NVARCHAR(50) | Product category identifier extracted from the original CRM product key. It is used to join to the ERP product category table. |
+| `category` | NVARCHAR(50) | Product category name obtained from the ERP product category table. |
+| `subcategory` | NVARCHAR(50) | Product subcategory name obtained from the ERP product category table. |
+| `maintenance` | NVARCHAR(50) | Maintenance attribute associated with the product category. |
+| `cost` | INT | Product cost. NULL source costs are replaced with 0 during Silver-layer transformation. |
+| `product_line` | NVARCHAR(50) | Standardized product line, such as `Mountain`, `Road`, `Other Sales`, `Touring`, or `Unknown`. |
+| `start_date` | DATE | Start date of the current product record. Only records with a NULL end date are included in this dimension view. |
+
+---
+
+## 3. `gold.fact_sales`
+
+- **Purpose:** Stores sales transaction details and links each sales record to its corresponding customer and product dimensions for analytical reporting.
+- **Grain:** One row represents one product line within a sales order.
+- **Columns:**
+
+| Column Name | Data Type | Description |
+|---|---|---|
+| `order_number` | NVARCHAR(50) | Sales order number associated with the transaction line. An order can appear in multiple rows when it contains multiple products. |
+| `product_key` | BIGINT | Surrogate key referencing the corresponding record in `gold.dim_products`. |
+| `customer_key` | BIGINT | Surrogate key referencing the corresponding record in `gold.dim_customers`. |
+| `order_date` | DATE | Date when the sales order was placed. |
+| `shipping_date` | DATE | Date when the order was shipped. |
+| `due_date` | DATE | Due date associated with the sales order. |
+| `sales_amount` | INT | Sales amount for the transaction line after Silver-layer validation and correction rules are applied. |
+| `quantity` | INT | Number of product units recorded for the transaction line. |
+| `price` | INT | Product price recorded for the transaction line after Silver-layer validation and correction rules are applied. |
+
+---
+
+## Notes
+
+- `customer_key` and `product_key` are generated using `ROW_NUMBER()` in the dimension views. They are calculated when the views are queried and are not persistent surrogate keys.
+- `gold.dim_products` includes only current product records; historical product versions are excluded by filtering for `prd_end_dt IS NULL`.
+- Data types are derived from the Silver table definitions and the expressions used in the Gold views. Verify them against SQL Server metadata if the source table definitions or view expressions change.
+- The declared grain of `gold.fact_sales` should be validated against the source data. The quality-check script tests the assumed order-and-product grain for duplicates.
